@@ -32,11 +32,11 @@ function in_container(string $path): string
 
 // artisan come www-data: log e cache creati durante il deploy restano scrivibili da PHP-FPM
 set('bin/php', '{{compose}} exec -T -u www-data php php');
-set('bin/artisan', fn () => in_container('{{release_or_current_path}}') . '/artisan');
+set('bin/artisan', fn () => in_container('{{release_or_current_path}}').'/artisan');
 
 // Composer come root: scrive vendor/ nella release, che è di root
 set('bin/composer', fn () => '{{compose}} exec -T -e COMPOSER_ALLOW_SUPERUSER=1 -w '
-    . in_container('{{release_or_current_path}}') . ' php composer');
+    .in_container('{{release_or_current_path}}').' php composer');
 
 // storage e bootstrap/cache passano a www-data (UID 33 sia sull'host Ubuntu sia nell'immagine PHP)
 set('writable_mode', 'chown');
