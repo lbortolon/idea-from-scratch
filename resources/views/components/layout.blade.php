@@ -11,15 +11,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body>
-        <nav class="uk-navbar-container">
-            <div class="uk-container">
-                <div uk-navbar>
-                    <div class="uk-navbar-left">
-                        <a class="uk-navbar-item uk-logo" href="/">{{ config('app.name') }}</a>
-                    </div>
-                </div>
-            </div>
-        </nav>
+        <x-nav />
 
         <main class="uk-container uk-margin-top">
             {{ $slot }}
