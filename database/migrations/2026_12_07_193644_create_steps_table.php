@@ -16,7 +16,7 @@ return new class extends Migration
             $table->boolean('completed')->default(false);
             $table->string('description');
             $table->foreignId('idea_id')->constrained()->cascadeOnDelete();
-            $table->timestamps();            
+            $table->timestamps();
         });
     }
 
