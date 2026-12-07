@@ -1,4 +1,4 @@
-<nav class="uk-navbar-container">
+<nav class="uk-navbar-container uk-navbar-transparent uk-light">
     <div class="uk-container">
         <div uk-navbar>
             <div class="uk-navbar-left">
@@ -19,10 +19,15 @@
                     @endauth
                     @guest
                         <li><a href="{{ route('login') }}">Login</a></li>
-                        <li><a href="{{ route('register') }}">Register</a></li>
                     @endguest
                 </ul>
+                @guest
+                    <div class="uk-navbar-item">
+                        <a href="{{ route('register') }}" class="uk-button uk-button-primary uk-button-small">Register</a>
+                    </div>
+                @endguest
             </div>
         </div>
     </div>
 </nav>
+<hr class="uk-margin-remove">
