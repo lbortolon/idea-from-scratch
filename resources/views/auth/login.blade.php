@@ -10,7 +10,7 @@
             <x-form.field name="password" type="password" label="Password" required autocomplete="current-password" />
 
             <div class="uk-margin-medium-top">
-                <button type="submit" class="uk-button uk-button-primary uk-width-1-1">
+                <button type="submit" class="uk-button uk-button-primary uk-width-1-1" data-test="login-button">
                     Login
                 </button>
             </div>

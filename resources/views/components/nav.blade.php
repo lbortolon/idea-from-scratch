@@ -11,7 +11,7 @@
                 <ul class="uk-navbar-nav">
                     @auth
                         <li>
-                            <a href="{{ route('logout') }}" onclick="event.preventDefault(); this.nextElementSibling.submit();">Logout</a>
+                            <a href="{{ route('logout') }}" onclick="event.preventDefault(); this.nextElementSibling.submit();" data-test="logout-menu-item">Logout</a>
                             <form method="POST" action="{{ route('logout') }}" hidden>
                                 @csrf
                             </form>

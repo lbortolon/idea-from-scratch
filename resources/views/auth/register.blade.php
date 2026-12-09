@@ -15,7 +15,7 @@
             <x-form.field name="password_confirmation" id="password-confirm" type="password" label="Confirm Password" required autocomplete="new-password" />
 
             <div class="uk-margin-medium-top">
-                <button type="submit" class="uk-button uk-button-primary uk-width-1-1">
+                <button type="submit" class="uk-button uk-button-primary uk-width-1-1" data-test="register-button">
                     Register
                 </button>
             </div>
