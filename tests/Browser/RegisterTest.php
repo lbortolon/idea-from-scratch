@@ -34,7 +34,7 @@ it('requires a valid email address', function () {
         ->assertPathIs('/register')
         ->assertSee('The email field must be a valid email address.');
 
-    expect(User::where('email', 'not-a-valid-email'))->doesntExist();
+    expect(User::where('email', 'not-a-valid-email'))->doesntExist()->toBeTrue();
 
     $this->assertGuest();
 
