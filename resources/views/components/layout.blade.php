@@ -16,5 +16,18 @@
         <main class="uk-container uk-section">
             {{ $slot }}
         </main>
+
+        @session('success')
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    UIkit.notification({
+                        message: @js(e($value)),
+                        status: 'success',
+                        pos: 'bottom-right',
+                        timeout: 3000,
+                    });
+                });
+            </script>
+        @endsession
     </body>
 </html>
