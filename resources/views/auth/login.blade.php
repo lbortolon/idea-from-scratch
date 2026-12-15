@@ -1,9 +1,8 @@
 <x-layout>
-    <div class="uk-width-large uk-margin-auto">
-        <h1 class="uk-h2 uk-text-center uk-margin-remove-bottom">Login</h1>
-        <p class="uk-text-center uk-text-muted uk-margin-small-top">Login page</p>
+    <x-page-header title="Login" description="Login page" />
 
-        <form method="POST" action="{{ route('login') }}" class="uk-margin-medium-top">
+    <div class="uk-width-large uk-margin-auto">
+        <form method="POST" action="{{ route('login') }}">
             @csrf
             <x-form.field name="email" type="email" label="Email Address" required autocomplete="email" />
 

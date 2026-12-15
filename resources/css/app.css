@@ -1,1 +1,32 @@
 @import 'uikit/dist/css/uikit.min.css';
+
+/*
+ * Le regole "inverse" di .uk-section-secondary (sul body) schiariscono titoli,
+ * testo meta e label anche dentro le card bianche. Qui si ripristinano i colori di
+ * default di UIkit per .uk-card-default. Devono restare dopo l'import di UIkit:
+ * con .uk-text-meta e .uk-label la specificità è pari e vince l'ordine.
+ */
+.uk-section-secondary .uk-card-default .uk-card-title {
+    color: #333;
+}
+
+.uk-section-secondary .uk-card-default .uk-text-meta {
+    color: #999;
+}
+
+.uk-section-secondary .uk-card-default .uk-label {
+    background-color: #1e87f0;
+    color: #fff;
+}
+
+.uk-section-secondary .uk-card-default .uk-label-success {
+    background-color: #32d296;
+}
+
+.uk-section-secondary .uk-card-default .uk-label-warning {
+    background-color: #faa05a;
+}
+
+.uk-section-secondary .uk-card-default .uk-label-danger {
+    background-color: #f0506e;
+}

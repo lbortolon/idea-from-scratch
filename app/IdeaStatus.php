@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App;
 
-enum IdeaStatus: string
+enum IdeaStatus: string implements HasBadge
 {
     case PENDING = 'pending';
     case IN_PROGRESS = 'in_progress';
@@ -16,6 +16,15 @@ enum IdeaStatus: string
             self::PENDING => 'Pending',
             self::IN_PROGRESS => 'In Progress',
             self::COMPLETED => 'Completed',
+        };
+    }
+
+    public function variant(): string
+    {
+        return match ($this) {
+            self::PENDING => 'warning',
+            self::IN_PROGRESS => 'primary',
+            self::COMPLETED => 'success',
         };
     }
 }

@@ -1,9 +1,8 @@
 <x-layout>
-    <div class="uk-width-large uk-margin-auto">
-        <h1 class="uk-h2 uk-text-center uk-margin-remove-bottom">Register</h1>
-        <p class="uk-text-center uk-text-muted uk-margin-small-top">Register page</p>
+    <x-page-header title="Register" description="Register page" />
 
-        <form method="POST" action="{{ route('register') }}" class="uk-margin-medium-top">
+    <div class="uk-width-large uk-margin-auto">
+        <form method="POST" action="{{ route('register') }}">
             @csrf
 
             <x-form.field name="name" label="Name" required autocomplete="name" autofocus />
