@@ -1,32 +1,60 @@
 @import 'uikit/dist/css/uikit.min.css';
 
 /*
- * Le regole "inverse" di .uk-section-secondary (sul body) schiariscono titoli,
- * testo meta e label anche dentro le card bianche. Qui si ripristinano i colori di
- * default di UIkit per .uk-card-default. Devono restare dopo l'import di UIkit:
- * con .uk-text-meta e .uk-label la specificità è pari e vince l'ordine.
+ * Card scura per il tema di .uk-section-secondary (sul body): un grigio appena più
+ * chiaro dello sfondo #222, con bordo sottile. Titolo, testo e meta usano già i
+ * colori "inverse" di UIkit, quindi qui servono solo sfondo, bordo e separatore.
  */
-.uk-section-secondary .uk-card-default .uk-card-title {
-    color: #333;
+.card-surface {
+    background-color: #2a2a2a;
+    border: 1px solid #333;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.uk-section-secondary .uk-card-default .uk-text-meta {
-    color: #999;
+.card-surface:hover {
+    border-color: #444;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
 }
 
-.uk-section-secondary .uk-card-default .uk-label {
+.card-surface .uk-card-footer {
+    border-top: 1px solid #333;
+}
+
+/*
+ * In modalità inverse UIkit rende bianchi tutti i .uk-label. Qui si ripristinano i
+ * colori di default. Devono restare dopo l'import di UIkit: la specificità è pari
+ * e vince l'ordine.
+ */
+.uk-section-secondary .card-surface .uk-label {
     background-color: #1e87f0;
     color: #fff;
 }
 
-.uk-section-secondary .uk-card-default .uk-label-success {
+.uk-section-secondary .card-surface .uk-label-success {
     background-color: #32d296;
 }
 
-.uk-section-secondary .uk-card-default .uk-label-warning {
+.uk-section-secondary .card-surface .uk-label-warning {
     background-color: #faa05a;
 }
 
-.uk-section-secondary .uk-card-default .uk-label-danger {
+.uk-section-secondary .card-surface .uk-label-danger {
     background-color: #f0506e;
+}
+
+/*
+ * Stessa cosa per .uk-button-primary, che in inverse diventa bianco pieno: qui
+ * diventa outline (trasparente con bordo chiaro) e si riempie solo all'hover. Il
+ * selettore ricalca quello di UIkit (con :not) per averne la stessa specificità.
+ */
+.uk-section-secondary:not(.uk-preserve-color) .uk-button-primary {
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.7);
+    color: #fff;
+}
+
+.uk-section-secondary:not(.uk-preserve-color) .uk-button-primary:hover {
+    background-color: #fff;
+    border-color: #fff;
+    color: #222;
 }
