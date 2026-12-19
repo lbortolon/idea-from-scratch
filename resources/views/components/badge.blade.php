@@ -9,5 +9,5 @@
 
 <span {{ $attributes->class([
     'uk-label',
-    "uk-label-{$variant}" => in_array($variant, ['success', 'warning', 'danger'], true),
+    "uk-label-{$variant}" => $variant !== null,
 ]) }}>{{ $value?->label() ?? $slot }}</span>

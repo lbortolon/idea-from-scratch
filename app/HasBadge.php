@@ -9,7 +9,7 @@ interface HasBadge
     public function label(): string;
 
     /**
-     * @return 'primary'|'success'|'warning'|'danger'
+     * @return 'success'|'warning'|null
      */
-    public function variant(): string;
+    public function variant(): ?string;
 }

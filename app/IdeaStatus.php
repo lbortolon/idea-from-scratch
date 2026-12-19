@@ -19,11 +19,11 @@ enum IdeaStatus: string implements HasBadge
         };
     }
 
-    public function variant(): string
+    public function variant(): ?string
     {
         return match ($this) {
             self::PENDING => 'warning',
-            self::IN_PROGRESS => 'primary',
+            self::IN_PROGRESS => null,
             self::COMPLETED => 'success',
         };
     }

@@ -38,10 +38,6 @@
     background-color: #faa05a;
 }
 
-.uk-section-secondary .card-surface .uk-label-danger {
-    background-color: #f0506e;
-}
-
 /*
  * Stessa cosa per .uk-button-primary, che in inverse diventa bianco pieno: qui
  * diventa outline (trasparente con bordo chiaro) e si riempie solo all'hover. Il
