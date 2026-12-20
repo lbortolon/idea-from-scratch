@@ -6,10 +6,10 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreIdeaRequest;
 use App\Http\Requests\UpdateIdeaRequest;
+use App\IdeaStatus;
 use App\Models\Idea;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\IdeaStatus;
 
 class IdeaController extends Controller
 {
@@ -30,7 +30,7 @@ class IdeaController extends Controller
                 $query->where('status', $status);
             })
             ->get();
-        
+
         $statusCountsCollection = Idea::statusCounts($user);
 
         return view('ideas.index',
