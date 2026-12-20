@@ -54,3 +54,12 @@
     border-color: #fff;
     color: #222;
 }
+
+/*
+ * Conteggio nei filtri: in inverse sia .uk-badge sia la pill attiva sono bianchi,
+ * quindi sulla pill attiva il badge sparirebbe. Qui diventa scuro su chiaro.
+ */
+.uk-section-secondary:not(.uk-preserve-color) .uk-subnav-pill > .uk-active > a .uk-badge {
+    background-color: #222;
+    color: #fff !important;
+}

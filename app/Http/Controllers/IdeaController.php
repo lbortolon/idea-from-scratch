@@ -7,19 +7,38 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreIdeaRequest;
 use App\Http\Requests\UpdateIdeaRequest;
 use App\Models\Idea;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\IdeaStatus;
 
 class IdeaController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $ideas = Auth::user()->ideas()->get();
+        $currentStatus = $request->enum('status', IdeaStatus::class);
+
+        $statusCases = IdeaStatus::cases();
+
+        $user = Auth::user();
+
+        $ideas = $user
+            ->ideas()
+            ->when($currentStatus, function ($query, $status) {
+                $query->where('status', $status);
+            })
+            ->get();
+        
+        $statusCountsCollection = Idea::statusCounts($user);
+
         return view('ideas.index',
             [
                 'ideas' => $ideas,
+                'statusPossibleValues' => $statusCases,
+                'currentStatus' => $currentStatus,
+                'statusCounts' => $statusCountsCollection,
             ]
         );
     }

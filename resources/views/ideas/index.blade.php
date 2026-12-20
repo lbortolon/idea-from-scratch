@@ -2,6 +2,12 @@
     <x-page-header title="Ideas" description="Your ideas">
         <x-slot:actions>
             <a href="{{ route('ideas.create') }}" class="uk-button uk-button-primary">Create New Idea</a>
+            <ul class="uk-subnav uk-subnav-pill uk-flex-center uk-margin-medium-top">
+                <x-idea.filter-button :active="$currentStatus === null" :count="$statusCounts['all']" />
+                @foreach ($statusPossibleValues as $status)
+                    <x-idea.filter-button :status="$status" :active="$currentStatus === $status" :count="$statusCounts[$status->value]" />
+                @endforeach
+            </ul>
         </x-slot:actions>
     </x-page-header>
 
