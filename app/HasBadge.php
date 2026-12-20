@@ -8,5 +8,5 @@ interface HasBadge
 {
     public function label(): string;
 
-    public function uiBadgeClasses(): string;
+    public function uiKitBadgeClasses(): string;
 }

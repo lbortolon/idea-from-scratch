@@ -19,7 +19,7 @@ enum IdeaStatus: string implements HasBadge
         };
     }
 
-    public function uiBadgeClasses(): string
+    public function uiKitBadgeClasses(): string
     {
         return match ($this) {
             self::PENDING => 'uk-label uk-label-warning',

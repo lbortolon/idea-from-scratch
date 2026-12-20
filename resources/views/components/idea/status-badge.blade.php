@@ -2,4 +2,4 @@
 @props([
     'status',
 ])
-<span {{ $attributes->class($status->uiBadgeClasses()) }}>{{ $status->label() }}</span>
+<span {{ $attributes->class($status->uiKitBadgeClasses()) }}>{{ $status->label() }}</span>
