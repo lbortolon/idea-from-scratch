@@ -8,8 +8,5 @@ interface HasBadge
 {
     public function label(): string;
 
-    /**
-     * @return 'success'|'warning'|null
-     */
-    public function variant(): ?string;
+    public function uiBadgeClasses(): string;
 }

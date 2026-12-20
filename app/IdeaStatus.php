@@ -19,12 +19,12 @@ enum IdeaStatus: string implements HasBadge
         };
     }
 
-    public function variant(): ?string
+    public function uiBadgeClasses(): string
     {
         return match ($this) {
-            self::PENDING => 'warning',
-            self::IN_PROGRESS => null,
-            self::COMPLETED => 'success',
+            self::PENDING => 'uk-label uk-label-warning',
+            self::IN_PROGRESS => 'uk-label',
+            self::COMPLETED => 'uk-label uk-label-success',
         };
     }
 }

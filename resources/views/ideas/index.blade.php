@@ -19,7 +19,7 @@
                                 {{ $idea->created_at->diffForHumans() }}
                             </time>
 
-                            <x-badge :value="$idea->status" />
+                            <x-idea.status-badge :status="$idea->status" />
                         </div>
                     </x-slot:footer>
                 </x-card>
