@@ -16,7 +16,7 @@
     @else
         <x-card.grid>
             @foreach ($ideas as $idea)
-                <x-card :title="$idea->title">
+                <x-card :title="$idea->title" :href="route('ideas.show', $idea)">
                     <p>{{ $idea->description }}</p>
 
                     <x-slot:footer>

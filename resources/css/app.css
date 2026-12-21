@@ -22,19 +22,22 @@
 
 /*
  * In modalità inverse UIkit rende bianchi tutti i .uk-label. Qui si ripristinano i
- * colori di default. Devono restare dopo l'import di UIkit: la specificità è pari
- * e vince l'ordine.
+ * colori di default, nelle card e nella riga meta della show (.idea-meta). Devono
+ * restare dopo l'import di UIkit: la specificità è pari e vince l'ordine.
  */
-.uk-section-secondary .card-surface .uk-label {
+.uk-section-secondary .card-surface .uk-label,
+.uk-section-secondary .idea-meta .uk-label {
     background-color: #1e87f0;
     color: #fff;
 }
 
-.uk-section-secondary .card-surface .uk-label-success {
+.uk-section-secondary .card-surface .uk-label-success,
+.uk-section-secondary .idea-meta .uk-label-success {
     background-color: #32d296;
 }
 
-.uk-section-secondary .card-surface .uk-label-warning {
+.uk-section-secondary .card-surface .uk-label-warning,
+.uk-section-secondary .idea-meta .uk-label-warning {
     background-color: #faa05a;
 }
 

@@ -1,9 +1,14 @@
 @props([
     'title',
+    'href' => null,
 ])
 
+@php
+    $tag = $href ? 'a' : 'div';
+@endphp
+
 <div>
-    <div {{ $attributes->class(['uk-card', 'card-surface','uk-flex', 'uk-flex-column']) }}>
+    <{{ $tag }} @if ($href) href="{{ $href }}" @endif {{ $attributes->class(['uk-card', 'card-surface', 'uk-flex', 'uk-flex-column', 'uk-link-reset' => $href]) }}>
         <div class="uk-card-body uk-flex-1">
             <h3 class="uk-card-title">{{ $title }}</h3>
             {{ $slot }}
@@ -14,5 +19,5 @@
                 {{ $footer }}
             </div>
         @endisset
-    </div>
+    </{{ $tag }}>
 </div>

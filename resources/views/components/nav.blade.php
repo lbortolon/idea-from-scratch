@@ -10,6 +10,7 @@
             <div class="uk-navbar-right">
                 <ul class="uk-navbar-nav">
                     @auth
+                        <li><a href="{{ route('ideas.index') }}">Ideas</a></li>
                         <li>
                             <a href="{{ route('logout') }}" onclick="event.preventDefault(); this.nextElementSibling.submit();" data-test="logout-menu-item">Logout</a>
                             <form method="POST" action="{{ route('logout') }}" hidden>
