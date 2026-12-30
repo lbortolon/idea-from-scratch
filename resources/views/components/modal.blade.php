@@ -8,7 +8,7 @@
         <button class="uk-modal-close-default" type="button" uk-close></button>
 
         <div class="uk-modal-header">
-            <h2 id="modal-{{ $name }}-title" class="uk-modal-title">{{ $name }}</h2>
+            <h2 id="{{ $id }}-title" class="uk-modal-title">{{ $name }}</h2>
         </div>
 
         <div class="uk-modal-body">
