@@ -1,7 +1,15 @@
 <x-layout>
     <x-page-header title="Ideas" description="Your ideas">
         <x-slot:actions>
-            <a href="{{ route('ideas.create') }}" class="uk-button uk-button-primary">Create New Idea</a>
+            <a href="#modal-example" class="uk-button uk-button-primary" uk-toggle>Create New Idea</a>
+            <x-modal id="modal-example" title="Headline">
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+
+                <x-slot:footer>
+                    <button class="uk-button uk-button-default uk-modal-close" type="button">Cancel</button>
+                    <button class="uk-button uk-button-primary" type="button">Save</button>
+                </x-slot:footer>
+            </x-modal>
             <ul class="uk-subnav uk-subnav-pill uk-flex-center uk-margin-medium-top">
                 <x-idea.filter-button :active="$currentStatus === null" :count="$statusCounts['all']" />
                 @foreach ($statusPossibleValues as $status)
