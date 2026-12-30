@@ -1,13 +1,25 @@
 <x-layout>
     <x-page-header title="Ideas" description="Your ideas">
         <x-slot:actions>
-            <a href="#modal-example" class="uk-button uk-button-primary" uk-toggle>Create New Idea</a>
-            <x-modal id="modal-example" title="Headline">
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            <a href="#create-idea" class="uk-button uk-button-primary" uk-toggle>Create New Idea</a>
+            <x-modal id="create-idea" name="Create Idea">
+                <div class="uk-width-large uk-margin-auto">
+                <form id="create-idea-form" action="{{ route('ideas.store') }}" method="POST" class="uk-form-stacked">
+                    @csrf
+                    <x-form.field name="title" type="text" label="Title" placeholder="Give your idea a short name" required />
 
+                    <x-form.field name="description" type="textarea" label="Description" placeholder="Describe your idea in a few lines" required />
+
+                    <x-form.radio-group name="status" label="Status" :options="App\IdeaStatus::options()" :selected="App\IdeaStatus::PENDING->value" />
+                </form>
+                </div>
                 <x-slot:footer>
-                    <button class="uk-button uk-button-default uk-modal-close" type="button">Cancel</button>
-                    <button class="uk-button uk-button-primary" type="button">Save</button>
+                    <button type="button" class="uk-button uk-button-primary uk-modal-close">
+                        Cancel
+                    </button>
+                    <button type="submit" form="create-idea-form" class="uk-button uk-button-primary button-solid" data-test="create-idea-button">
+                        Create
+                    </button>                    
                 </x-slot:footer>
             </x-modal>
             <ul class="uk-subnav uk-subnav-pill uk-flex-center uk-margin-medium-top">

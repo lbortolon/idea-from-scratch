@@ -1,6 +1,6 @@
 @props([
     'id',
-    'title',
+    'name'
 ])
 
 <div id="{{ $id }}" uk-modal>
@@ -8,7 +8,7 @@
         <button class="uk-modal-close-default" type="button" uk-close></button>
 
         <div class="uk-modal-header">
-            <h2 class="uk-modal-title">{{ $title }}</h2>
+            <h2 id="modal-{{ $name }}-title" class="uk-modal-title">{{ $name }}</h2>
         </div>
 
         <div class="uk-modal-body">

@@ -83,6 +83,23 @@
 }
 
 /*
+ * Variante piena del bottone primary, per l'azione principale (es. "Create" nel
+ * modale): bianco con testo scuro, accanto agli altri bottoni outline. La classe in
+ * più alza la specificità sopra la regola outline qui sopra.
+ */
+.uk-section-secondary:not(.uk-preserve-color) .uk-button-primary.button-solid {
+    background-color: #fff;
+    border-color: #fff;
+    color: #222;
+}
+
+.uk-section-secondary:not(.uk-preserve-color) .uk-button-primary.button-solid:hover {
+    background-color: #e5e5e5;
+    border-color: #e5e5e5;
+    color: #222;
+}
+
+/*
  * Conteggio nei filtri: in inverse sia .uk-badge sia la pill attiva sono bianchi,
  * quindi sulla pill attiva il badge sparirebbe. Qui diventa scuro su chiaro.
  */
